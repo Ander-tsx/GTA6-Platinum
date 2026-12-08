@@ -1,0 +1,39 @@
+# Entorno local: MySQL y proxy como los de la EC2.
+#   docker network create proxy-net; docker network create db-net
+#   docker compose -f infra/local/docker-compose.yml up -d
+#   APP_ENV=test docker compose -p platinum-test --env-file local.env up -d --build
+#   http://localhost:8088/platinum-test/
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootlocal
+      MYSQL_DATABASE: platinum_test
+      MYSQL_USER: platinum
+      MYSQL_PASSWORD: platinumlocal
+    volumes:
+      - platinum-local-db:/var/lib/mysql
+    networks:
+      - db-net
+
+  proxy:
+    image: nginx:alpine
+    container_name: proxy-local
+    ports:
+      - "8088:80"
+    volumes:
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./proxy_headers.inc:/etc/nginx/conf.d/proxy_headers.inc:ro
+      - ../nginx:/etc/nginx/proyectos:ro
+    networks:
+      - proxy-net
+
+volumes:
+  platinum-local-db:
+
+networks:
+  proxy-net:
+    external: true
+  db-net:
+    external: true
