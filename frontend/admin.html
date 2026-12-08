@@ -3,52 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c0716">
+  <meta name="theme-color" content="#0b0b0c">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <title>Panel admin · GTA VI Platinum</title>
+  <title>Administración · VI Platinum</title>
 </head>
 <body>
-  <header class="topbar">
-    <a class="title" href="./">GTA VI Platinum</a>
-    <nav aria-label="Cuenta">
-      <span class="who">Admin: <strong id="who"></strong></span>
-      <a class="btn btn-ghost btn-sm" href="./">Ver guía</a>
-      <button class="btn btn-ghost btn-sm" id="logout-btn">Salir</button>
-    </nav>
-  </header>
-  <main>
-    <section>
-      <div class="section-head">
-        <div><h2>Panel admin</h2><p id="stats"></p></div>
+  <header class="topbar" id="topbar"></header>
+  <main class="container" style="padding-bottom:4rem">
+    <div class="admin-head">
+      <div><h1>Administración</h1><p id="stats"></p></div>
+    </div>
+    <div class="admin-bar">
+      <div class="segmented" role="tablist" aria-label="Catálogos">
+        <button role="tab" data-view="trophies" aria-selected="true">Trofeos</button>
+        <button role="tab" data-view="categories" aria-selected="false">Categorías</button>
+        <button role="tab" data-view="roadmap" aria-selected="false">Ruta</button>
+        <button role="tab" data-view="comments" aria-selected="false">Comentarios</button>
+        <button role="tab" data-view="users" aria-selected="false">Usuarios</button>
       </div>
-      <div class="tabs" role="tablist" style="max-width:640px">
-        <button class="tab" role="tab" data-view="trophies" aria-selected="true">Trofeos</button>
-        <button class="tab" role="tab" data-view="categories" aria-selected="false">Categorías</button>
-        <button class="tab" role="tab" data-view="roadmap" aria-selected="false">Ruta</button>
-        <button class="tab" role="tab" data-view="users" aria-selected="false">Usuarios</button>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <div class="input-icon" style="width:220px">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="a-q">Buscar</label>
+          <input class="input" id="a-q" type="search" placeholder="Buscar…" autocomplete="off">
+        </div>
+        <button class="btn btn-primary" id="new-btn">Nuevo</button>
       </div>
-      <div class="section-head">
-        <h3 id="view-title" style="font-size:1.8rem"></h3>
-        <button class="btn btn-primary btn-sm" id="new-btn">+ Nuevo</button>
-      </div>
-      <div id="table"><p class="empty">Cargando…</p></div>
-    </section>
+    </div>
+    <div id="table"><div class="skeleton" style="height:240px"></div></div>
   </main>
 
-  <dialog id="edit-dialog" aria-labelledby="dialog-title">
+  <dialog class="modal" id="edit-dialog" aria-labelledby="dialog-title">
     <form id="edit-form" novalidate>
       <h2 id="dialog-title"></h2>
       <div id="form-fields"></div>
       <p class="form-msg error" id="form-msg" role="alert"></p>
       <div class="dialog-actions">
-        <button class="btn btn-ghost btn-sm" type="button" id="cancel-btn">Cancelar</button>
-        <button class="btn btn-primary btn-sm" type="submit">Guardar</button>
+        <button class="btn btn-ghost" type="button" id="cancel-btn">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Guardar</button>
       </div>
     </form>
   </dialog>
