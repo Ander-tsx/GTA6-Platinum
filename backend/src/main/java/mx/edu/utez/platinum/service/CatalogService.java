@@ -18,9 +18,11 @@ public class CatalogService {
 	private final RoadmapStepRepository roadmap;
 	private final TrophyRepository trophies;
 	private final UserTrophyRepository progress;
+	private final CommentService comments;
 
 	public CatalogService(CategoryRepository categories, RoadmapStepRepository roadmap,
-			TrophyRepository trophies, UserTrophyRepository progress) {
+			TrophyRepository trophies, UserTrophyRepository progress, CommentService comments) {
+		this.comments = comments;
 		this.categories = categories;
 		this.roadmap = roadmap;
 		this.trophies = trophies;
@@ -74,7 +76,14 @@ public class CatalogService {
 
 	// ---------- Trofeos ----------
 	public List<TrophyView> listTrophies() {
-		return trophies.findAllByOrderBySortOrderAscIdAsc().stream().map(TrophyView::of).toList();
+		var counts = comments.countsByTrophy();
+		return trophies.findAllByOrderBySortOrderAscIdAsc().stream()
+				.map(t -> TrophyView.of(t, counts.getOrDefault(t.getId(), 0L))).toList();
+	}
+
+	public TrophyView getTrophy(Long id) {
+		Trophy t = trophies.findById(id).orElseThrow(() -> notFound("Trofeo"));
+		return TrophyView.of(t, comments.countsByTrophy().getOrDefault(id, 0L));
 	}
 
 	@Transactional
@@ -84,6 +93,7 @@ public class CatalogService {
 		t.setGrade(req.grade());
 		t.setDescription(req.description().trim());
 		t.setTip(blankToNull(req.tip()));
+		t.setGuide(blankToNull(req.guide()));
 		t.setHidden(req.hidden());
 		t.setMissable(req.missable());
 		t.setCategory(req.categoryId() == null ? null
@@ -98,6 +108,7 @@ public class CatalogService {
 	public void deleteTrophy(Long id) {
 		Trophy t = trophies.findById(id).orElseThrow(() -> notFound("Trofeo"));
 		progress.deleteByTrophyId(id);
+		comments.deleteForTrophy(id);
 		trophies.delete(t);
 	}
 

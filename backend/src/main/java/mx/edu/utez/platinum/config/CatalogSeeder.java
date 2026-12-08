@@ -113,9 +113,34 @@ public class CatalogSeeder implements ApplicationRunner {
 		{"On the Spot", "BRONZE", "Registra 10 vehículos con Scooter Bros.", null, "0", "0", "Completista", "2"},
 	};
 
+	/** Guías largas iniciales. Solo se escriben si el trofeo todavía no tiene una. */
+	private static final Map<String, String> GUIDES = Map.of(
+		"Vice Got a Price!",
+			"Todo el platino es de un jugador y sale en una sola partida.\n\nNo hay ajustes de dificultad ni New Game+, y ninguna misión se puede repetir. Al terminar la historia sigues en mundo libre para completar lo que falte.\n\nGuarda en un slot manual antes de cada misión importante: hay 15 manuales y 1 automático.",
+		"A Long Road",
+			"El checklist oficial se desbloquea al terminar la historia, en Progreso > Estadísticas > 100 %.\n\nNo necesitas hacerlo todo, pero sí cerca del 60 % del contenido:\n• 70 de 80 desafíos\n• 200 de 277 escaneos de vehículos\n• 100 de 255 estudios de animales\n• 300 acrobacias\n• 100 misiones opcionales\n• Oro en los 42 campos de tiro\n\nSi escaneas vehículos y animales desde el inicio te ahorras muchas horas.",
+		"The Shootist",
+			"Hay 42 desafíos repartidos entre los campos de tiro del mapa.\n\nLos desafíos más complicados son los de tiempo con arma de un solo disparo: practica el cambio rápido de objetivo antes de buscar el oro. El oro de los 42 también cuenta para el 100 %.",
+		"Cunning Stunts",
+			"Hay 397 acrobacias en el mapa; el trofeo pide 250, pero el 100 % pide 300.\n\nUsa motos ligeras para las rampas y vehículos rápidos para los saltos largos. Las acrobacias completadas se marcan en el mapa al desbloquear el checklist.",
+		"Strangers & Freaks",
+			"Son líneas de personajes excéntricos que aparecen por el mapa. Algunas se activan solo con uno de los dos protagonistas.\n\nNo cuentan para el 100 %, así que deja las que no salgan naturalmente para el final del platino.",
+		"Positive Mental Attitude",
+			"Hay 18 puntos de meditación. Algunos solo los puede usar un personaje y otros los dos.\n\nVarias guías recomiendan hacer la meditación opcional del balcón de Lucía en el Capítulo 1. No está confirmado que sea obligatoria, pero cuesta un minuto hacerla.",
+		"Maximum Withdrawal",
+			"Hay 8 bóvedas de banco y el trofeo pide 5. Planea la ruta de escape antes de entrar: escapar es parte del requisito.\n\nLos bancos de zonas con menos policía son más fáciles para empezar."
+	);
+
 	@Override
 	@Transactional
 	public void run(ApplicationArguments args) {
+		seed();
+		trophies.findAll().stream()
+				.filter(t -> t.getGuide() == null && GUIDES.containsKey(t.getName()))
+				.forEach(t -> t.setGuide(GUIDES.get(t.getName())));
+	}
+
+	private void seed() {
 		if (trophies.count() > 0) return;
 
 		Map<String, Category> cats = new HashMap<>();

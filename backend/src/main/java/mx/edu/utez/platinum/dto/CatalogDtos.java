@@ -23,22 +23,27 @@ public final class CatalogDtos {
 			@NotNull Grade grade,
 			@NotBlank @Size(max = 255) String description,
 			@Size(max = 500) String tip,
+			@Size(max = 8000) String guide,
 			boolean hidden,
 			boolean missable,
 			Long categoryId,
 			Long roadmapStepId,
 			@Min(0) @Max(999) int sortOrder) {}
 
-	public record TrophyView(Long id, String name, String grade, String description, String tip,
+	public record TrophyView(Long id, String name, String grade, String description, String tip, String guide,
 			boolean hidden, boolean missable, Long categoryId, String categoryName,
-			Long roadmapStepId, Integer roadmapStepNumber, int sortOrder) {
+			Long roadmapStepId, Integer roadmapStepNumber, int sortOrder, long commentCount) {
 		public static TrophyView of(Trophy t) {
+			return of(t, 0);
+		}
+
+		public static TrophyView of(Trophy t, long commentCount) {
 			Category c = t.getCategory();
 			RoadmapStep r = t.getRoadmapStep();
-			return new TrophyView(t.getId(), t.getName(), t.getGrade().name(), t.getDescription(), t.getTip(),
+			return new TrophyView(t.getId(), t.getName(), t.getGrade().name(), t.getDescription(), t.getTip(), t.getGuide(),
 					t.isHidden(), t.isMissable(),
 					c == null ? null : c.getId(), c == null ? null : c.getName(),
-					r == null ? null : r.getId(), r == null ? null : r.getStepNumber(), t.getSortOrder());
+					r == null ? null : r.getId(), r == null ? null : r.getStepNumber(), t.getSortOrder(), commentCount);
 		}
 	}
 

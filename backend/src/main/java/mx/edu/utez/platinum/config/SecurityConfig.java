@@ -39,7 +39,7 @@ public class SecurityConfig {
 			.authorizeHttpRequests(auth -> auth
 				.requestMatchers("/actuator/health/**", "/actuator/health").permitAll()
 				.requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register").permitAll()
-				.requestMatchers(HttpMethod.GET, "/api/trophies/**", "/api/categories/**", "/api/roadmap/**").permitAll()
+				.requestMatchers(HttpMethod.GET, "/api/trophies/**", "/api/categories/**", "/api/roadmap/**", "/api/uploads/**").permitAll()
 				.requestMatchers("/api/admin/**").hasRole("SUPERADMIN")
 				.anyRequest().authenticated())
 			.oauth2ResourceServer(rs -> rs.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtConverter())));

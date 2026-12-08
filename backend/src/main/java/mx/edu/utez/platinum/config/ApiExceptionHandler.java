@@ -26,6 +26,16 @@ public class ApiExceptionHandler {
 				.body(Map.of("message", ex.getReason() == null ? "Error" : ex.getReason()));
 	}
 
+	@ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+	ResponseEntity<Map<String, Object>> tooBig(Exception ex) {
+		return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).body(Map.of("message", "La imagen pesa más de 4 MB"));
+	}
+
+	@ExceptionHandler(org.springframework.web.bind.MissingServletRequestParameterException.class)
+	ResponseEntity<Map<String, Object>> missing(Exception ex) {
+		return ResponseEntity.badRequest().body(Map.of("message", "Faltan datos en la petición"));
+	}
+
 	@ExceptionHandler(IllegalArgumentException.class)
 	ResponseEntity<Map<String, Object>> badArg(IllegalArgumentException ex) {
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("message", ex.getMessage()));

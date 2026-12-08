@@ -8,6 +8,7 @@ import mx.edu.utez.platinum.model.User;
 import mx.edu.utez.platinum.repository.UserRepository;
 import mx.edu.utez.platinum.repository.UserTrophyRepository;
 import mx.edu.utez.platinum.security.CurrentUser;
+import mx.edu.utez.platinum.service.CommentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -24,10 +25,12 @@ public class AdminUserController {
 
 	private final UserRepository users;
 	private final UserTrophyRepository progress;
+	private final CommentService comments;
 
-	public AdminUserController(UserRepository users, UserTrophyRepository progress) {
+	public AdminUserController(UserRepository users, UserTrophyRepository progress, CommentService comments) {
 		this.users = users;
 		this.progress = progress;
+		this.comments = comments;
 	}
 
 	@GetMapping
@@ -57,6 +60,7 @@ public class AdminUserController {
 		}
 		User user = find(id);
 		progress.deleteByUserId(id);
+		comments.deleteForUser(id);
 		users.delete(user);
 	}
 

@@ -23,6 +23,11 @@ public class CatalogController {
 		return catalog.listTrophies();
 	}
 
+	@GetMapping("/trophies/{id}")
+	public TrophyView trophy(@PathVariable Long id) {
+		return catalog.getTrophy(id);
+	}
+
 	@GetMapping("/categories")
 	public List<Category> categories() {
 		return catalog.listCategories();

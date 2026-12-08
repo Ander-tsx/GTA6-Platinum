@@ -23,6 +23,10 @@ public class Trophy {
 	@Column(length = 500)
 	private String tip;
 
+	/** Guía larga del trofeo (texto plano con saltos de línea). */
+	@Column(columnDefinition = "TEXT")
+	private String guide;
+
 	@Column(nullable = false)
 	private boolean hidden;
 
@@ -49,6 +53,8 @@ public class Trophy {
 	public void setDescription(String description) { this.description = description; }
 	public String getTip() { return tip; }
 	public void setTip(String tip) { this.tip = tip; }
+	public String getGuide() { return guide; }
+	public void setGuide(String guide) { this.guide = guide; }
 	public boolean isHidden() { return hidden; }
 	public void setHidden(boolean hidden) { this.hidden = hidden; }
 	public boolean isMissable() { return missable; }
