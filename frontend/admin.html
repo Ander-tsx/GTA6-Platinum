@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <title>Administración · VI Platinum</title>
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main class="container" style="padding-bottom:4rem">
+    <div class="admin-head">
+      <div><h1>Administración</h1><p id="stats"></p></div>
+    </div>
+    <div class="admin-bar">
+      <div class="segmented" role="tablist" aria-label="Catálogos">
+        <button role="tab" data-view="trophies" aria-selected="true">Trofeos</button>
+        <button role="tab" data-view="categories" aria-selected="false">Categorías</button>
+        <button role="tab" data-view="roadmap" aria-selected="false">Ruta</button>
+        <button role="tab" data-view="comments" aria-selected="false">Comentarios</button>
+        <button role="tab" data-view="users" aria-selected="false">Usuarios</button>
+      </div>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <div class="input-icon" style="width:220px">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="a-q">Buscar</label>
+          <input class="input" id="a-q" type="search" placeholder="Buscar…" autocomplete="off">
+        </div>
+        <button class="btn btn-primary" id="new-btn">Nuevo</button>
+      </div>
+    </div>
+    <div id="table"><div class="skeleton" style="height:240px"></div></div>
+  </main>
+
+  <dialog class="modal" id="edit-dialog" aria-labelledby="dialog-title">
+    <form id="edit-form" novalidate>
+      <h2 id="dialog-title"></h2>
+      <div id="form-fields"></div>
+      <p class="form-msg error" id="form-msg" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" id="cancel-btn">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/common.js?v=3"></script>
+  <script src="js/admin.js?v=3"></script>
+</body>
+</html>

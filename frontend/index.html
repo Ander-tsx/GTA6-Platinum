@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <meta name="description" content="Los 55 trofeos de GTA VI, la ruta al platino y consejos de jugadores.">
+  <title>VI Platinum · Trofeos y ruta al platino de GTA VI</title>
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Grand Theft Auto VI</span>
+        <h1>La ruta al platino,<br>trofeo por trofeo.</h1>
+        <p class="lead">Los 55 trofeos con su guía, el orden recomendado para conseguirlos y consejos de otros jugadores.</p>
+        <div class="stats">
+          <div class="stat"><div class="n" id="stat-total">55</div><div class="l">trofeos</div></div>
+          <div class="stat"><div class="n" id="stat-hours">–</div><div class="l">estimadas</div></div>
+          <div class="stat"><div class="n">1</div><div class="l">partida</div></div>
+          <div class="stat"><div class="n" id="stat-missable">0</div><div class="l">perdibles</div></div>
+        </div>
+      </div>
+      <div class="card progress-card" id="progress">
+        <div class="skeleton" style="height:120px"></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section" id="ruta" aria-labelledby="ruta-title">
+      <div class="section-head">
+        <div><h2 id="ruta-title">Ruta recomendada</h2><p>Tres etapas, en una sola partida.</p></div>
+      </div>
+      <div class="roadmap" id="roadmap"></div>
+    </section>
+
+    <section class="section" id="trophies" aria-labelledby="trophies-title" style="padding-bottom:5rem">
+      <div class="section-head">
+        <div><h2 id="trophies-title">Trofeos</h2><p id="result-count"></p></div>
+      </div>
+      <div class="toolbar" role="search">
+        <div class="input-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="f-q">Buscar</label>
+          <input class="input" id="f-q" type="search" placeholder="Buscar trofeo…" autocomplete="off">
+        </div>
+        <select id="f-category" aria-label="Categoría"></select>
+        <select id="f-step" aria-label="Paso de la ruta"></select>
+        <select id="f-status" aria-label="Estado">
+          <option value="">Todos</option>
+          <option value="pending">Pendientes</option>
+          <option value="earned">Obtenidos</option>
+          <option value="missable">Perdibles</option>
+        </select>
+      </div>
+      <div class="toolbar-2">
+        <div class="segmented" role="group" aria-label="Grado">
+          <button data-grade="" aria-pressed="true">Todos</button>
+          <button data-grade="GOLD" aria-pressed="false"><span class="dot-grade GOLD"></span>Oro</button>
+          <button data-grade="SILVER" aria-pressed="false"><span class="dot-grade SILVER"></span>Plata</button>
+          <button data-grade="BRONZE" aria-pressed="false"><span class="dot-grade BRONZE"></span>Bronce</button>
+        </div>
+        <label class="switch"><input type="checkbox" id="f-spoilers"> Mostrar trofeos ocultos</label>
+      </div>
+      <div class="trophy-list" id="trophy-list">
+        <div class="skeleton" style="height:64px;margin:1rem"></div>
+        <div class="skeleton" style="height:64px;margin:1rem"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/common.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>
