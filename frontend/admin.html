@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0716">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Panel admin · GTA VI Platinum</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="title" href="./">GTA VI Platinum</a>
+    <nav aria-label="Cuenta">
+      <span class="who">Admin: <strong id="who"></strong></span>
+      <a class="btn btn-ghost btn-sm" href="./">Ver guía</a>
+      <button class="btn btn-ghost btn-sm" id="logout-btn">Salir</button>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <div class="section-head">
+        <div><h2>Panel admin</h2><p id="stats"></p></div>
+      </div>
+      <div class="tabs" role="tablist" style="max-width:640px">
+        <button class="tab" role="tab" data-view="trophies" aria-selected="true">Trofeos</button>
+        <button class="tab" role="tab" data-view="categories" aria-selected="false">Categorías</button>
+        <button class="tab" role="tab" data-view="roadmap" aria-selected="false">Ruta</button>
+        <button class="tab" role="tab" data-view="users" aria-selected="false">Usuarios</button>
+      </div>
+      <div class="section-head">
+        <h3 id="view-title" style="font-size:1.8rem"></h3>
+        <button class="btn btn-primary btn-sm" id="new-btn">+ Nuevo</button>
+      </div>
+      <div id="table"><p class="empty">Cargando…</p></div>
+    </section>
+  </main>
+
+  <dialog id="edit-dialog" aria-labelledby="dialog-title">
+    <form id="edit-form" novalidate>
+      <h2 id="dialog-title"></h2>
+      <div id="form-fields"></div>
+      <p class="form-msg error" id="form-msg" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost btn-sm" type="button" id="cancel-btn">Cancelar</button>
+        <button class="btn btn-primary btn-sm" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
