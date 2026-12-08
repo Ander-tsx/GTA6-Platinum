@@ -3,108 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c0716">
+  <meta name="theme-color" content="#0b0b0c">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <meta name="description" content="Guía directa y tracker de trofeos para el platino de GTA VI.">
-  <title>GTA VI Platinum · Guía de trofeos</title>
+  <meta name="description" content="Los 55 trofeos de GTA VI, la ruta al platino y consejos de jugadores.">
+  <title>VI Platinum · Trofeos y ruta al platino de GTA VI</title>
 </head>
 <body>
-  <header class="topbar">
-    <a class="title" href="./">GTA VI Platinum</a>
-    <nav id="nav" aria-label="Cuenta"></nav>
-  </header>
+  <header class="topbar" id="topbar"></header>
 
   <section class="hero">
-    <div class="hero-inner">
+    <div class="container hero-grid">
       <div>
-        <h1>Vice got<br>a price</h1>
-        <p>Los 55 trofeos de GTA VI, la ruta al platino y tu progreso guardado. Sin anuncios y sin relleno.</p>
-        <div class="facts">
-          <div class="fact"><strong id="fact-total">–</strong><span>Trofeos</span></div>
-          <div class="fact"><strong id="fact-gold">–</strong><span>Oro</span></div>
-          <div class="fact"><strong id="fact-silver">–</strong><span>Plata</span></div>
-          <div class="fact"><strong id="fact-bronze">–</strong><span>Bronce</span></div>
-          <div class="fact"><strong id="fact-hours">–</strong><span>Al platino</span></div>
+        <span class="eyebrow"><span class="dot"></span>Grand Theft Auto VI</span>
+        <h1>La ruta al platino,<br>trofeo por trofeo.</h1>
+        <p class="lead">Los 55 trofeos con su guía, el orden recomendado para conseguirlos y consejos de otros jugadores.</p>
+        <div class="stats">
+          <div class="stat"><div class="n" id="stat-total">55</div><div class="l">trofeos</div></div>
+          <div class="stat"><div class="n" id="stat-hours">–</div><div class="l">estimadas</div></div>
+          <div class="stat"><div class="n">1</div><div class="l">partida</div></div>
+          <div class="stat"><div class="n" id="stat-missable">0</div><div class="l">perdibles</div></div>
         </div>
       </div>
-      <div class="ring" id="ring" role="img" aria-label="Progreso hacia el platino">
-        <div class="ring-inner"><div><strong id="ring-pct">0%</strong><br><span id="ring-label">Entra para guardar</span></div></div>
+      <div class="card progress-card" id="progress">
+        <div class="skeleton" style="height:120px"></div>
       </div>
     </div>
   </section>
 
-  <main>
-    <section id="ruta" aria-labelledby="ruta-title">
+  <main class="container">
+    <section class="section" id="ruta" aria-labelledby="ruta-title">
       <div class="section-head">
-        <div><h2 id="ruta-title">Ruta al platino</h2><p>Una sola partida. Sin dificultad ni trofeos online.</p></div>
+        <div><h2 id="ruta-title">Ruta recomendada</h2><p>Tres etapas, en una sola partida.</p></div>
       </div>
       <div class="roadmap" id="roadmap"></div>
     </section>
 
-    <section id="trophies" aria-labelledby="trophies-title">
+    <section class="section" id="trophies" aria-labelledby="trophies-title" style="padding-bottom:5rem">
       <div class="section-head">
         <div><h2 id="trophies-title">Trofeos</h2><p id="result-count"></p></div>
       </div>
-      <div class="filters" role="search">
-        <label class="sr-only" for="f-q">Buscar trofeo</label>
-        <input id="f-q" type="search" placeholder="Buscar trofeo, misión o consejo…">
-        <label class="sr-only" for="f-category">Categoría</label>
-        <select id="f-category"></select>
-        <label class="sr-only" for="f-step">Paso de la ruta</label>
-        <select id="f-step"></select>
-        <label class="sr-only" for="f-status">Estado</label>
-        <select id="f-status">
+      <div class="toolbar" role="search">
+        <div class="input-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="f-q">Buscar</label>
+          <input class="input" id="f-q" type="search" placeholder="Buscar trofeo…" autocomplete="off">
+        </div>
+        <select id="f-category" aria-label="Categoría"></select>
+        <select id="f-step" aria-label="Paso de la ruta"></select>
+        <select id="f-status" aria-label="Estado">
           <option value="">Todos</option>
           <option value="pending">Pendientes</option>
           <option value="earned">Obtenidos</option>
+          <option value="missable">Perdibles</option>
         </select>
       </div>
-      <div class="filters">
-        <div class="chips" role="group" aria-label="Grado">
-          <button class="chip" data-grade="" aria-pressed="true">Todos</button>
-          <button class="chip" data-grade="PLATINUM" aria-pressed="false">Platino</button>
-          <button class="chip" data-grade="GOLD" aria-pressed="false">Oro</button>
-          <button class="chip" data-grade="SILVER" aria-pressed="false">Plata</button>
-          <button class="chip" data-grade="BRONZE" aria-pressed="false">Bronce</button>
+      <div class="toolbar-2">
+        <div class="segmented" role="group" aria-label="Grado">
+          <button data-grade="" aria-pressed="true">Todos</button>
+          <button data-grade="GOLD" aria-pressed="false"><span class="dot-grade GOLD"></span>Oro</button>
+          <button data-grade="SILVER" aria-pressed="false"><span class="dot-grade SILVER"></span>Plata</button>
+          <button data-grade="BRONZE" aria-pressed="false"><span class="dot-grade BRONZE"></span>Bronce</button>
         </div>
-        <label class="toggle"><input type="checkbox" id="f-spoilers"> Mostrar ocultos (spoilers)</label>
+        <label class="switch"><input type="checkbox" id="f-spoilers"> Mostrar trofeos ocultos</label>
       </div>
-      <div class="trophies" id="trophy-list"><p class="empty">Cargando guía…</p></div>
+      <div class="trophy-list" id="trophy-list">
+        <div class="skeleton" style="height:64px;margin:1rem"></div>
+        <div class="skeleton" style="height:64px;margin:1rem"></div>
+      </div>
     </section>
   </main>
-
-  <dialog id="profile-dialog" aria-labelledby="profile-title">
-    <h2 id="profile-title">Tu perfil</h2>
-    <form id="profile-form" novalidate>
-      <div class="field">
-        <label for="psn">ID de PSN (opcional)</label>
-        <input id="psn" name="psnOnlineId" maxlength="16" autocomplete="off">
-        <span class="err" data-err="psnOnlineId"></span>
-      </div>
-      <div class="dialog-actions"><button class="btn btn-primary btn-sm" type="submit">Guardar</button></div>
-    </form>
-    <hr style="border-color:var(--line);margin:1.2rem 0">
-    <form id="password-form" novalidate>
-      <div class="field-row">
-        <div class="field"><label for="cur">Contraseña actual</label><input id="cur" name="currentPassword" type="password" required autocomplete="current-password"><span class="err" data-err="currentPassword"></span></div>
-        <div class="field"><label for="new">Nueva contraseña</label><input id="new" name="newPassword" type="password" required minlength="8" autocomplete="new-password"><span class="err" data-err="newPassword"></span></div>
-      </div>
-      <div class="dialog-actions"><button class="btn btn-ghost btn-sm" type="submit">Cambiar contraseña</button></div>
-    </form>
-    <hr style="border-color:var(--line);margin:1.2rem 0">
-    <div class="dialog-actions">
-      <button class="btn btn-danger btn-sm" id="reset-progress" type="button">Reiniciar progreso</button>
-      <button class="btn btn-ghost btn-sm" type="button" onclick="this.closest('dialog').close()">Cerrar</button>
-    </div>
-  </dialog>
-
-  <footer>Guía hecha por fans, sin relación con Rockstar Games. Proyecto escolar.</footer>
 
   <script src="js/common.js"></script>
   <script src="js/app.js"></script>

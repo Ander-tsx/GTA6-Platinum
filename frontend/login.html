@@ -3,46 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c0716">
+  <meta name="theme-color" content="#0b0b0c">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <title>Entrar · GTA VI Platinum</title>
+  <title>Iniciar sesión · VI Platinum</title>
 </head>
 <body>
-  <div class="auth-wrap">
-    <div class="panel">
-      <a href="./" style="text-decoration:none;color:inherit"><h1>GTA VI<br>Platinum</h1></a>
-      <p class="sub">Guarda tu progreso hacia el platino.</p>
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" data-tab="login" aria-selected="true">Entrar</button>
-        <button class="tab" role="tab" data-tab="register" aria-selected="false">Crear cuenta</button>
+  <main class="auth">
+    <div class="auth-card">
+      <a class="brand" href="./"><span class="brand-mark"></span>VI Platinum</a>
+      <h1 id="auth-title">Bienvenido de vuelta</h1>
+      <p class="sub" id="auth-sub">Continúa donde te quedaste.</p>
+      <div class="segmented" role="tablist">
+        <button role="tab" data-tab="login" aria-selected="true">Iniciar sesión</button>
+        <button role="tab" data-tab="register" aria-selected="false">Crear cuenta</button>
       </div>
 
       <form id="login-form" novalidate>
-        <div class="field"><label for="l-user">Usuario</label><input id="l-user" name="username" required autocomplete="username"><span class="err" data-err="username"></span></div>
-        <div class="field"><label for="l-pass">Contraseña</label><input id="l-pass" name="password" type="password" required autocomplete="current-password"><span class="err" data-err="password"></span></div>
-        <button class="btn btn-primary" type="submit" style="width:100%">Entrar</button>
+        <div class="field"><label for="l-user">Usuario</label><input class="input" id="l-user" name="username" autocomplete="username"><span class="err" data-err="username"></span></div>
+        <div class="field"><label for="l-pass">Contraseña</label><input class="input" id="l-pass" name="password" type="password" autocomplete="current-password"><span class="err" data-err="password"></span></div>
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:.5rem">Iniciar sesión</button>
         <p class="form-msg" id="login-msg" role="alert"></p>
       </form>
 
       <form id="register-form" novalidate hidden>
-        <div class="field"><label for="r-user">Usuario</label><input id="r-user" name="username" required pattern="[A-Za-z0-9_]{3,40}" autocomplete="username"><span class="err" data-err="username"></span></div>
-        <div class="field"><label for="r-mail">Correo</label><input id="r-mail" name="email" type="email" required autocomplete="email"><span class="err" data-err="email"></span></div>
+        <div class="field"><label for="r-user">Usuario</label><input class="input" id="r-user" name="username" autocomplete="username" placeholder="Letras, números o _"><span class="err" data-err="username"></span></div>
+        <div class="field"><label for="r-mail">Correo</label><input class="input" id="r-mail" name="email" type="email" autocomplete="email"><span class="err" data-err="email"></span></div>
         <div class="field-row">
-          <div class="field"><label for="r-pass">Contraseña</label><input id="r-pass" name="password" type="password" required minlength="8" autocomplete="new-password"><span class="err" data-err="password"></span></div>
-          <div class="field"><label for="r-conf">Confirmar</label><input id="r-conf" name="confirm" type="password" required autocomplete="new-password"><span class="err" data-err="confirm"></span></div>
+          <div class="field"><label for="r-pass">Contraseña</label><input class="input" id="r-pass" name="password" type="password" autocomplete="new-password" placeholder="8+ caracteres"><span class="err" data-err="password"></span></div>
+          <div class="field"><label for="r-conf">Confirmar</label><input class="input" id="r-conf" name="confirm" type="password" autocomplete="new-password"><span class="err" data-err="confirm"></span></div>
         </div>
-        <button class="btn btn-primary" type="submit" style="width:100%">Crear cuenta</button>
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:.5rem">Crear cuenta</button>
         <p class="form-msg" id="register-msg" role="alert"></p>
       </form>
-      <p style="text-align:center;margin:1rem 0 0"><a href="./">Ver la guía sin cuenta</a></p>
+      <p class="alt"><a href="./">Explorar los trofeos sin cuenta</a></p>
     </div>
-  </div>
+  </main>
   <script src="js/common.js"></script>
   <script src="js/auth.js"></script>
 </body>
