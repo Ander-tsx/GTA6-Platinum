@@ -14,8 +14,10 @@ FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app
 
 # Sin privilegios de root dentro del contenedor
-RUN useradd --system --uid 1001 platinum
+RUN useradd --system --uid 1001 platinum \
+    && mkdir -p /app/uploads && chown platinum /app/uploads
 USER platinum
+ENV UPLOADS_DIR=/app/uploads
 
 COPY --from=build /app/target/*.jar app.jar
 

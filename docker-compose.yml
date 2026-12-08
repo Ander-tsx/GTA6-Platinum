@@ -23,6 +23,9 @@ services:
       SUPERADMIN_PASSWORD: ${SUPERADMIN_PASSWORD:?Falta SUPERADMIN_PASSWORD}
       # La EC2 comparte memoria con Jenkins, MySQL y los demás proyectos
       JAVA_TOOL_OPTIONS: ${JAVA_OPTS:--Xmx256m -XX:+UseSerialGC}
+    volumes:
+      # Imágenes que suben los jugadores en los comentarios
+      - uploads:/app/uploads
     expose:
       - "8080"
     networks:
@@ -40,6 +43,9 @@ services:
       - "80"
     networks:
       - proxy-net
+
+volumes:
+  uploads:
 
 networks:
   proxy-net:
