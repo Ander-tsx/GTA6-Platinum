@@ -59,7 +59,7 @@ strong { font-weight: 500; }
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 .muted { color: var(--muted); }
-.mono { font-family: var(--mono); font-feature-settings: "tnum"; }
+.mono { font-variant-numeric: tabular-nums; }
 .icon { width: 16px; height: 16px; flex-shrink: 0; }
 
 /* ---------- Estructura ---------- */
@@ -201,19 +201,19 @@ strong { font-weight: 500; }
 .hero h1 { font-size: clamp(2.4rem, 5.5vw, 3.6rem); letter-spacing: -0.035em; }
 .hero p.lead { color: var(--muted); font-size: 17px; max-width: 46ch; margin-top: 1rem; }
 .stats { display: flex; gap: 2.25rem; margin-top: 2.25rem; flex-wrap: wrap; }
-.stat .n { font-family: var(--mono); font-size: 22px; letter-spacing: -0.02em; }
+.stat .n { font-size: 24px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .stat .l { font-size: 13px; color: var(--muted); }
 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 .progress-card { padding: 1.4rem; }
 .progress-card .top { display: flex; justify-content: space-between; align-items: baseline; }
-.progress-card .pct { font-family: var(--mono); font-size: 44px; letter-spacing: -0.04em; line-height: 1; }
+.progress-card .pct { font-size: 48px; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .bar { height: 4px; background: var(--surface-3); border-radius: 999px; overflow: hidden; }
 .bar > i { display: block; height: 100%; background: var(--text); border-radius: inherit; transition: width 0.5s var(--ease); }
 .progress-card .bar { margin: 1.1rem 0 1rem; }
 .grade-breakdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
 .grade-breakdown div { font-size: 12.5px; color: var(--muted); }
-.grade-breakdown b { display: block; font-family: var(--mono); font-weight: 400; color: var(--text); font-size: 14px; }
+.grade-breakdown b { display: block; font-variant-numeric: tabular-nums; font-weight: 400; color: var(--text); font-size: 14px; }
 
 .section { padding: 3.5rem 0 0; }
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
@@ -223,7 +223,7 @@ strong { font-weight: 500; }
 .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .step { padding: 1.3rem; display: flex; flex-direction: column; gap: 0.6rem; transition: border-color 0.15s; }
 .step:hover { border-color: var(--border-strong); }
-.step .meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12.5px; color: var(--subtle); }
+.step .meta { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--subtle); }
 .step h3 { font-size: 16px; }
 .step p { color: var(--muted); font-size: 14px; flex: 1; }
 .step .foot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin-top: 0.4rem; }
