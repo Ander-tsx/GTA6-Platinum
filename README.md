@@ -1,3 +1,5 @@
+# Commit 1 de prueba del pipeline
+
 # GTA VI Platinum
 
 Guía y tracker del platino de GTA VI. Lista los 55 trofeos con su guía, propone una ruta en tres etapas para conseguirlos en una sola partida y permite a cada jugador marcar su progreso. Cada trofeo tiene un hilo donde los usuarios registrados comparten consejos con imágenes y votan los más útiles.
